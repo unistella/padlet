@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍀 우리 반 의견 모음판</title>
+<style>
+:root{--p:#4f46e5;--pl:#eef2ff;--pd:#3730a3;--danger:#ef4444;--bg:#f1f5f9;--text:#1e293b;--sub:#64748b;--border:#e2e8f0;--r:12px;--sh:0 2px 12px rgba(0,0,0,.08);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI','Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:900;align-items:center;justify-content:center;padding:16px;}
+.overlay.open{display:flex;}
+.modal{background:#fff;border-radius:var(--r);padding:28px;width:min(520px,100%);box-shadow:0 20px 60px rgba(0,0,0,.22);animation:popIn .2s ease;max-height:92vh;overflow-y:auto;}
+@keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h3{font-size:1.1rem;font-weight:800;margin-bottom:4px;}
+.modal .sub{font-size:.83rem;color:var(--sub);margin-bottom:14px;}
+.fld{margin-top:12px;}
+.fld label,.modal>.flabel{display:block;font-size:.78rem;font-weight:700;color:var(--sub);margin-bottom:4px;}
+.fld input[type=text],.fld input[type=url],.fld input[type=password],.fld textarea,
+.modal input[type=text],.modal input[type=url],.modal input[type=password],.modal textarea{
+  width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;font-size:.9rem;outline:none;font-family:inherit;transition:border .2s;}
+.fld input:focus,.fld textarea:focus,.modal input:focus,.modal textarea:focus{border-color:var(--p);}
+.fld textarea,.modal textarea{resize:vertical;min-height:80px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.row2>div label{display:block;font-size:.78rem;font-weight:700;color:var(--sub);margin-bottom:4px;}
+.row2>div input{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;font-size:.9rem;outline:none;transition:border .2s;}
+.row2>div input:focus{border-color:var(--p);}
+.fdiv{border:none;border-top:1px solid var(--border);margin:14px 0 2px;}
+.err{color:var(--danger);font-size:.78rem;margin-top:5px;display:none;}
+.modal-actions{display:flex;gap:8px;margin-top:18px;}
+.pdrop{border:2px dashed var(--border);border-radius:10px;padding:13px;text-align:center;cursor:pointer;color:var(--sub);font-size:.82rem;transition:all .2s;}
+.pdrop:hover,.pdrop.drag{border-color:var(--p);color:var(--p);background:var(--pl);}
+.pdrop input[type=file]{display:none;}
+.pprev{margin-top:8px;display:none;}
+.pprev img{width:100%;max-height:150px;object-fit:cover;border-radius:8px;border:1.5px solid var(--border);}
+.pprev button{margin-top:4px;font-size:.72rem;color:var(--danger);background:none;border:none;cursor:pointer;}
+.uwrap{position:relative;}
+.uwrap .ui{position:absolute;left:11px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:.85rem;}
+.uwrap input{padding-left:30px;}
+.tcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 4px;}
+.tcard{border:2px solid var(--border);border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer;transition:all .18s;background:#fafafa;}
+.tcard:hover{border-color:var(--p);background:var(--pl);}
+.tcard.active{border-color:var(--p);background:var(--pl);box-shadow:0 0 0 3px rgba(79,70,229,.12);}
+.tcard .ti{font-size:1.8rem;margin-bottom:5px;}
+.tcard .tn{font-size:.85rem;font-weight:800;margin-bottom:2px;}
+.tcard .td{font-size:.7rem;color:var(--sub);line-height:1.4;}
+.tcard.active .tn{color:var(--p);}
+.togrow{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);}
+.togrow:last-child{border-bottom:none;}
+.togrow .trl label{display:block;font-size:.85rem;font-weight:700;color:var(--text);}
+.togrow .trl p{font-size:.74rem;color:var(--sub);margin-top:2px;}
+.tog{position:relative;width:42px;height:24px;flex-shrink:0;}
+.tog input{opacity:0;width:0;height:0;}
+.togsl{position:absolute;cursor:pointer;inset:0;background:#cbd5e1;border-radius:24px;transition:.3s;}
+.togsl:before{position:absolute;content:"";height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s;}
+.tog input:checked+.togsl{background:var(--p);}
+.tog input:checked+.togsl:before{transform:translateX(18px);}
+.btn{padding:10px 20px;border-radius:9px;font-size:.87rem;font-weight:700;cursor:pointer;border:none;transition:all .18s;}
+.btn-p{background:var(--p);color:#fff;}.btn-p:hover{background:var(--pd);}
+.btn-o{background:#fff;color:var(--sub);border:1.5px solid var(--border);}.btn-o:hover{border-color:var(--p);color:var(--p);}
+.btn-d{background:#fff;color:var(--danger);border:1.5px solid #fca5a5;}.btn-d:hover{background:#fef2f2;}
+.btn-w{background:#fff;color:#d97706;border:1.5px solid #fcd34d;}.btn-w:hover{background:#fffbeb;}
+.btn-g{background:#fff;color:#059669;border:1.5px solid #6ee7b7;}.btn-g:hover{background:#ecfdf5;}
+.btn-sm{padding:6px 12px;font-size:.76rem;border-radius:7px;}
+/* Student badge */
+.sbadge{background:#fef08a;color:#92400e;padding:5px 12px;border-radius:20px;font-size:.77rem;font-weight:700;display:none;}
+.abadge{background:#fef08a;color:#92400e;padding:5px 12px;border-radius:20px;font-size:.77rem;font-weight:700;display:none;}
+/* HOME */
+#homeScreen{display:block;}
+.hdr{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:26px 30px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;box-shadow:0 2px 16px rgba(79,70,229,.3);}
+.hdr h1{font-size:1.75rem;font-weight:900;letter-spacing:-.5px;}
+.hdr p{font-size:.85rem;opacity:.85;margin-top:3px;}
+.home-body{max-width:1140px;margin:0 auto;padding:26px 20px;}
+.home-body>h2{font-size:1rem;font-weight:800;margin-bottom:16px;}
+.dbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;}
+.dbc{background:#fff;border-radius:var(--r);border:1.5px solid var(--border);padding:18px 18px 14px;cursor:pointer;transition:all .2s;position:relative;box-shadow:var(--sh);}
+.dbc:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.1);border-color:var(--p);}
+.dbc .di{font-size:1.8rem;margin-bottom:8px;}
+.dbc .dt{font-size:.93rem;font-weight:800;margin-bottom:4px;}
+.dbc .dm{font-size:.72rem;color:var(--sub);display:flex;gap:7px;align-items:center;flex-wrap:wrap;}
+.tbadge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.68rem;font-weight:700;}
+.tbg{background:#ede9fe;color:#5b21b6;}.tbn{background:#dcfce7;color:#166534;}.tbf{background:#fef9c3;color:#854d0e;}
+.dbc .dab{position:absolute;top:8px;right:8px;display:none;gap:4px;}
+.admin-mode .dbc .dab{display:flex;}
+.ibt{background:rgba(255,255,255,.9);border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:.73rem;padding:3px 7px;color:var(--sub);transition:all .15s;}
+.ibt:hover{border-color:var(--p);color:var(--p);}
+.ibt.del:hover{border-color:var(--danger);color:var(--danger);}
+.addc{background:#f8fafc;border:2px dashed #cbd5e1;border-radius:var(--r);padding:20px;display:none;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;min-height:100px;color:var(--sub);font-weight:700;font-size:.88rem;transition:all .2s;gap:6px;}
+.addc:hover{border-color:var(--p);color:var(--p);background:var(--pl);}
+.admin-mode .addc{display:flex;}
+/* BOARD */
+#boardScreen{display:none;}
+.bhdr{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 2px 12px rgba(79,70,229,.25);}
+.bkbtn{background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.4);color:#fff;padding:7px 14px;border-radius:22px;cursor:pointer;font-size:.8rem;font-weight:700;white-space:nowrap;}
+.bkbtn:hover{background:rgba(255,255,255,.35);}
+.bhi{flex:1;}
+.bhdr h1{font-size:1.25rem;font-weight:900;}
+.bhdr .bm{font-size:.73rem;opacity:.8;margin-top:2px;}
+.edbbtn{background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.35);color:#fff;padding:5px 12px;border-radius:18px;cursor:pointer;font-size:.74rem;font-weight:700;display:none;}
+.edbbtn:hover{background:rgba(255,255,255,.35);}
+.admin-mode .edbbtn{display:inline-flex;align-items:center;gap:3px;}
+.tpanel{background:var(--pl);border-bottom:2px dashed #a5b4fc;padding:10px 22px;display:none;align-items:center;gap:10px;flex-wrap:wrap;}
+.tpanel.open{display:flex;}
+.tpanel>span{font-size:.82rem;font-weight:700;color:var(--p);}
+/* Student info bar */
+.spanel{background:#f0fdf4;border-bottom:2px solid #bbf7d0;padding:8px 22px;display:none;align-items:center;gap:10px;flex-wrap:wrap;}
+.spanel.open{display:flex;}
+.spanel>span{font-size:.82rem;font-weight:700;color:#059669;}
+/* NOTICE SECTION */
+.nsec{background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border-bottom:2px solid #bae6fd;padding:14px 22px;}
+.nshdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px;}
+.nstitle{font-size:.9rem;font-weight:800;color:#0c4a6e;display:flex;align-items:center;gap:6px;}
+.nscnt{background:#0284c7;color:#fff;border-radius:10px;padding:1px 8px;font-size:.7rem;font-weight:700;}
+.ncrow{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px;align-items:flex-start;}
+.ncrow::-webkit-scrollbar{height:4px;}
+.ncrow::-webkit-scrollbar-thumb{background:#bae6fd;border-radius:2px;}
+.ncard{background:#fff;border-radius:12px;border:1px solid #bae6fd;min-width:240px;max-width:280px;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.06);overflow:hidden;position:relative;transition:all .2s;}
+.ncard:hover{box-shadow:0 6px 16px rgba(0,0,0,.1);}
+.ncard .ni{width:100%;max-height:130px;object-fit:cover;display:block;}
+.ncbody{padding:10px 12px;}
+.nct{font-size:.72rem;font-weight:800;color:#0284c7;margin-bottom:4px;display:flex;align-items:center;gap:5px;}
+.nctag{background:#0284c7;color:#fff;border-radius:10px;padding:1px 6px;font-size:.65rem;}
+.nctxt{font-size:.82rem;line-height:1.55;color:var(--text);}
+.nclink{display:inline-flex;align-items:center;gap:4px;margin-top:7px;font-size:.72rem;color:#0284c7;text-decoration:none;font-weight:600;background:#e0f2fe;padding:3px 9px;border-radius:20px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.nclink:hover{background:#bae6fd;}
+.nctime{font-size:.65rem;color:#94a3b8;margin-top:5px;}
+.ncdel{position:absolute;top:6px;right:6px;background:rgba(255,255,255,.9);border:1px solid #bae6fd;border-radius:6px;cursor:pointer;font-size:.72rem;color:#94a3b8;padding:2px 6px;display:none;}
+.ncdel:hover{color:var(--danger);}
+.admin-mode .ncdel{display:block;}
+.anb{background:rgba(2,132,199,.1);border:1.5px dashed #7dd3fc;color:#0284c7;padding:7px 14px;border-radius:8px;cursor:pointer;font-size:.78rem;font-weight:700;display:none;transition:all .18s;white-space:nowrap;flex-shrink:0;align-items:center;gap:4px;}
+.anb:hover{background:rgba(2,132,199,.2);}
+.admin-mode .anb{display:flex;}
+/* GROUP COLUMNS */
+.board-body{padding:14px;overflow-x:auto;}
+.gwrap{display:grid;gap:12px;}
+.gcol{background:#fff;border-radius:var(--r);border:1.5px solid var(--border);display:flex;flex-direction:column;min-height:360px;box-shadow:var(--sh);overflow:hidden;}
+.gch{padding:11px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid;font-weight:800;font-size:.88rem;}
+.gcb{flex:1;padding:8px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;max-height:560px;}
+.gcf{padding:8px;border-top:1px solid var(--border);}
+.gcf button{width:100%;padding:8px;border-radius:9px;border:2px dashed #94a3b8;background:#f8fafc;color:var(--sub);cursor:pointer;font-size:.78rem;font-weight:700;transition:all .18s;}
+.gcf button:hover{border-color:var(--gc);color:var(--gc);background:var(--gcl);}
+.g1{--gc:#ef4444;--gcl:#fef2f2;--gct:#991b1b;}
+.g2{--gc:#f59e0b;--gcl:#fffbeb;--gct:#92400e;}
+.g3{--gc:#10b981;--gcl:#ecfdf5;--gct:#065f46;}
+.g4{--gc:#3b82f6;--gcl:#eff6ff;--gct:#1e40af;}
+.g5{--gc:#8b5cf6;--gcl:#f5f3ff;--gct:#4c1d95;}
+.g6{--gc:#ec4899;--gcl:#fdf2f8;--gct:#831843;}
+.gch{background:var(--gcl);border-color:var(--gc);color:var(--gct);}
+.gbdg{background:var(--gc);color:#fff;min-width:24px;height:24px;padding:0 6px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:900;flex-shrink:0;}
+/* FREE MASONRY */
+.mbody{padding:14px;}
+.fadd-row{display:flex;justify-content:flex-end;margin-bottom:12px;}
+.mgrid{columns:4;column-gap:14px;}
+@media(max-width:1100px){.mgrid{columns:3;}}
+@media(max-width:760px){.mgrid{columns:2;}}
+@media(max-width:480px){.mgrid{columns:1;}}
+/* OPINION CARD */
+.opc{background:#fff;border-radius:var(--r);border:1.5px solid var(--border);overflow:hidden;position:relative;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s;break-inside:avoid;margin-bottom:12px;}
+.opc:hover{box-shadow:0 8px 24px rgba(0,0,0,.12);transform:translateY(-2px);}
+.gcb .opc{break-inside:unset;margin-bottom:0;}
+.opc .cimg{width:100%;max-height:200px;object-fit:cover;display:block;}
+.opc .cbody{padding:12px 12px 6px;}
+.opc .ctxt{font-size:.85rem;line-height:1.6;color:var(--text);}
+.opc .curl{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:.72rem;color:var(--p);text-decoration:none;font-weight:600;background:var(--pl);padding:3px 10px;border-radius:20px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.opc .curl:hover{background:#dde4ff;}
+.opc .cftr{padding:9px 12px;border-top:1px solid #f1f5f9;display:flex;align-items:center;gap:8px;}
+.opc .av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:900;color:#fff;flex-shrink:0;}
+.opc .ainfo{flex:1;min-width:0;}
+.opc .aname{font-size:.78rem;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.opc .ameta{font-size:.67rem;color:var(--sub);}
+.opc .delbtn{background:none;border:none;cursor:pointer;color:#cbd5e1;font-size:.9rem;padding:0 2px;display:none;}
+.admin-mode .opc .delbtn{display:block;}
+.opc .delbtn:hover{color:var(--danger);}
+/* My edit button - always visible when it's my card, and visible for admin */
+.opc .editbtn{background:none;border:1px solid #a5b4fc;border-radius:6px;cursor:pointer;color:var(--p);font-size:.7rem;padding:2px 7px;display:none;font-weight:700;}
+.opc .editbtn:hover{background:var(--pl);}
+.opc.my-card .editbtn, .admin-mode .opc .editbtn {display:inline-block;}
+.pinbdg{position:absolute;top:8px;left:8px;background:rgba(79,70,229,.88);color:#fff;font-size:.63rem;font-weight:800;padding:3px 8px;border-radius:10px;}
+/* ACTION BAR */
+.cabar{padding:4px 12px 8px;display:flex;align-items:center;gap:2px;}
+.acbtn{background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:4px;font-size:.78rem;color:var(--sub);padding:5px 8px;border-radius:8px;transition:all .15s;font-family:inherit;}
+.acbtn:hover{background:#f1f5f9;color:var(--text);}
+.acbtn.liked{color:#ef4444;}
+/* COMMENTS */
+.csec{padding:0 12px 10px;border-top:1px solid #f1f5f9;display:none;}
+.csec.open{display:block;}
+.csec-in{padding-top:8px;}
+.ci{padding:8px 10px;background:#f8fafc;border-radius:8px;margin-bottom:6px;position:relative;}
+.ci .ciu{font-size:.71rem;font-weight:700;color:var(--p);margin-bottom:3px;}
+.ci .cit{font-size:.8rem;line-height:1.5;color:var(--text);}
+.ci .cim{font-size:.64rem;color:#94a3b8;margin-top:3px;}
+.ci .cdel{position:absolute;top:6px;right:6px;background:none;border:none;cursor:pointer;font-size:.7rem;color:#cbd5e1;display:none;}
+.admin-mode .ci .cdel{display:block;}
+.ci .cdel:hover{color:var(--danger);}
+.cform{margin-top:8px;display:flex;flex-direction:column;gap:6px;}
+.cform .crow{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.cform input,.cform textarea{padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:.82rem;outline:none;font-family:inherit;transition:border .2s;}
+.cform input:focus,.cform textarea:focus{border-color:var(--p);}
+.cform textarea{resize:none;height:52px;}
+.cform .csub{background:var(--p);color:#fff;border:none;padding:7px 14px;border-radius:8px;cursor:pointer;font-size:.78rem;font-weight:700;align-self:flex-end;}
+.cform .csub:hover{background:var(--pd);}
+.empcol{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;color:#cbd5e1;gap:5px;padding:16px 0;text-align:center;}
+.empcol .ei{font-size:1.8rem;}
+.empcol p{font-size:.72rem;}
+/* student login info pill in header */
+.hdr-pills{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.student-pill{background:rgba(255,255,255,.25);border:1.5px solid rgba(255,255,255,.5);color:#fff;padding:6px 14px;border-radius:20px;font-size:.8rem;font-weight:700;display:none;}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="pwOv">
+  <div class="modal">
+    <h3>🔐 선생님 모드</h3>
+    <p class="sub">관리자 비밀번호를 입력하세요</p>
+    <div class="fld"><label>비밀번호</label>
+    <input type="password" id="pwIn" placeholder="비밀번호 입력" onkeydown="if(event.key==='Enter')checkPw()"></div>
+    <div class="err" id="pwErr">❌ 비밀번호가 틀렸습니다.</div>
+    <div class="modal-actions">
+      <button class="btn btn-p" onclick="checkPw()">확인</button>
+      <button class="btn btn-o" onclick="closeOv('pwOv')">취소</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="stuOv">
+  <div class="modal">
+    <h3>🎒 학생 로그인</h3>
+    <p class="sub">번호, 이름, 비밀번호를 입력하면 내 의견을 수정할 수 있어요!</p>
+    <div class="row2">
+      <div><label>번호 *</label><input type="text" id="stuNum" placeholder="예) 15" maxlength="3" onkeydown="if(event.key==='Enter')checkStu()"></div>
+      <div><label>이름 *</label><input type="text" id="stuName" placeholder="내 이름" onkeydown="if(event.key==='Enter')checkStu()"></div>
+    </div>
+    <div class="fld"><label>비밀번호 *</label>
+      <input type="password" id="stuPw" placeholder="비밀번호 입력" onkeydown="if(event.key==='Enter')checkStu()"></div>
+    <div class="err" id="stuErr">❌ 번호, 이름, 비밀번호를 모두 입력하세요.</div>
+    <div class="modal-actions">
+      <button class="btn btn-g" onclick="checkStu()">로그인 🎒</button>
+      <button class="btn btn-o" onclick="closeOv('stuOv')">취소</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="newDbOv">
+  <div class="modal">
+    <h3>📋 새 대시보드 만들기</h3>
+    <p class="sub">제목, 유형, 설명을 설정하세요</p>
+    <div class="fld"><label>제목 *</label><input type="text" id="dbTitle" placeholder="예) 환경 보호를 위해 우리가 할 수 있는 일"></div>
+    <div class="fld"><label>아이콘 이모지</label><input type="text" id="dbEmoji" placeholder="예) 🌱" maxlength="2"></div>
+    <div class="fld"><label>설명 (선택)</label><textarea id="dbDesc" placeholder="이 주제에 대한 간단한 안내"></textarea></div>
+    <div style="margin-top:16px;"><label class="flabel" style="display:block;font-size:.78rem;font-weight:700;color:var(--sub);margin-bottom:8px;">보드 유형 *</label>
+    <div class="tcards">
+      <div class="tcard active" data-type="group" onclick="selType('group')"><div class="ti">👥</div><div class="tn">모둠별</div><div class="td">1~6모둠<br>칼럼</div></div>
+      <div class="tcard" data-type="number" onclick="selType('number')"><div class="ti">🔢</div><div class="tn">번호별</div><div class="td">5명씩 6칸<br>총 30명</div></div>
+      <div class="tcard" data-type="free" onclick="selType('free')"><div class="ti">🕊️</div><div class="tn">자유</div><div class="td">누구나<br>자유 입력</div></div>
+    </div></div>
+    <input type="hidden" id="dbType" value="group">
+    <div style="margin-top:16px;border-top:1px solid var(--border);padding-top:14px;">
+      <p style="font-size:.82rem;font-weight:700;color:var(--sub);margin-bottom:10px;">기능 설정</p>
+      <div class="togrow"><div class="trl"><label>❤️ 좋아요 기능</label><p>학생들이 의견에 좋아요를 누를 수 있습니다</p></div><label class="tog"><input type="checkbox" id="newEnLikes" checked><span class="togsl"></span></label></div>
+      <div class="togrow"><div class="trl"><label>💬 댓글 기능</label><p>학생들이 의견에 댓글을 달 수 있습니다</p></div><label class="tog"><input type="checkbox" id="newEnComments" checked><span class="togsl"></span></label></div>
+    </div>
+    <div class="err" id="dbErr">❌ 제목을 입력하세요.</div>
+    <div class="modal-actions">
+      <button class="btn btn-p" onclick="createDb()">만들기</button>
+      <button class="btn btn-o" onclick="closeOv('newDbOv')">취소</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="editDbOv">
+  <div class="modal">
+    <h3>✏️ 대시보드 수정</h3>
+    <p class="sub">제목, 이모지, 설명, 기능 설정을 변경합니다</p>
+    <input type="hidden" id="editDbId">
+    <div class="fld"><label>제목 *</label><input type="text" id="editDbTitle"></div>
+    <div class="fld"><label>아이콘 이모지</label><input type="text" id="editDbEmoji" maxlength="2"></div>
+    <div class="fld"><label>설명 (선택)</label><textarea id="editDbDesc"></textarea></div>
+    <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:14px;">
+      <p style="font-size:.82rem;font-weight:700;color:var(--sub);margin-bottom:10px;">기능 설정</p>
+      <div class="togrow"><div class="trl"><label>❤️ 좋아요 기능</label></div><label class="tog"><input type="checkbox" id="editEnLikes"><span class="togsl"></span></label></div>
+      <div class="togrow"><div class="trl"><label>💬 댓글 기능</label></div><label class="tog"><input type="checkbox" id="editEnComments"><span class="togsl"></span></label></div>
+    </div>
+    <div class="err" id="editDbErr">❌ 제목을 입력하세요.</div>
+    <div class="modal-actions">
+      <button class="btn btn-p" onclick="saveEditDb()">저장</button>
+      <button class="btn btn-o" onclick="closeOv('editDbOv')">취소</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="editBdOv">
+  <div class="modal">
+    <h3>✏️ 대시보드 수정</h3>
+    <p class="sub">현재 보드의 제목, 설명, 기능을 수정합니다</p>
+    <div class="fld"><label>제목 *</label><input type="text" id="editBdTitle"></div>
+    <div class="fld"><label>아이콘 이모지</label><input type="text" id="editBdEmoji" maxlength="2"></div>
+    <div class="fld"><label>설명 (선택)</label><textarea id="editBdDesc"></textarea></div>
+    <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:14px;">
+      <p style="font-size:.82rem;font-weight:700;color:var(--sub);margin-bottom:10px;">기능 설정</p>
+      <div class="togrow"><div class="trl"><label>❤️ 좋아요 기능</label></div><label class="tog"><input type="checkbox" id="editBdLikes"><span class="togsl"></span></label></div>
+      <div class="togrow"><div class="trl"><label>💬 댓글 기능</label></div><label class="tog"><input type="checkbox" id="editBdComments"><span class="togsl"></span></label></div>
+    </div>
+    <div class="err" id="editBdErr">❌ 제목을 입력하세요.</div>
+    <div class="modal-actions">
+      <button class="btn btn-p" onclick="saveEditBd()">저장</button>
+      <button class="btn btn-o" onclick="closeOv('editBdOv')">취소</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="noticeOv">
+  <div class="modal">
+    <h3>📢 공지 작성</h3>
+    <p class="sub">학생들에게 전달할 공지사항을 입력하세요</p>
+    <div class="fld"><label>선생님 (작성자) *</label><input type="text" id="nTeacher" placeholder="예) 김민수 선생님"></div>
+    <div class="fld"><label>설명 *</label><textarea id="nText" placeholder="공지 내용을 입력하세요" style="min-height:90px;"></textarea></div>
+    <div class="fld"><label>📷 사진 (선택)</label>
+      <div class="pdrop" id="nPhotoDrop" onclick="document.getElementById('nPhotoFile').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleDropN(event)">
+        <input type="file" id="nPhotoFile" accept="image/*" onchange="handleFileN(this.files[0])">
+        📷 클릭하거나 사진을 끌어다 놓으세요
+      </div>
+      <div class="pprev" id="nPhotoPrev"><img id="nPreviewImg" src="" alt=""><button onclick="clearPhotoN()">✕ 사진 삭제</button></div>
+    </div>
+    <div class="fld"><label>🔗 URL (선택)</label>
+      <div class="uwrap"><span class="ui">🔗</span><input type="url" id="nUrl" placeholder="https://"></div>
+    </div>
+    <div class="err" id="nErr">❌ 선생님 이름과 설명을 입력하세요.</div>
+    <div class="modal-actions">
+      <button class="btn btn-p" onclick="submitNotice()">올리기 📢</button>
+      <button class="btn btn-o" onclick="closeOv('noticeOv')">취소</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="opOv">
+  <div class="modal">
+    <h3 id="opTitle">💬 의견 작성</h3>
+    <p class="sub" id="opSub"></p>
+    <div id="opIdentRow" class="row2">
+      <div><label>번호 *</label><input type="text" id="opNum" placeholder="예) 15" maxlength="3"></div>
+      <div><label>이름 *</label><input type="text" id="opName" placeholder="내 이름"></div>
+    </div>
+    <div id="opIdentInfo" style="display:none;background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:9px;padding:9px 13px;margin-top:12px;font-size:.83rem;color:#065f46;font-weight:700;"></div>
+    <div class="fld"><label>의견 *</label><textarea id="opText" placeholder="의견을 자유롭게 작성하세요"></textarea></div>
+    <hr class="fdiv">
+    <div class="fld"><label>📷 사진 (선택)</label>
+      <div class="pdrop" id="opPhotoDrop" onclick="document.getElementById('opPhotoFile').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleDropOp(event)">
+        <input type="file" id="opPhotoFile" accept="image/*" onchange="handleFileOp(this.files[0])">
+        📷 클릭하거나 사진을 끌어다 놓으세요
+      </div>
+      <div class="pprev" id="opPhotoPrev"><img id="opPreviewImg" src="" alt=""><button onclick="clearPhotoOp()">✕ 사진 삭제</button></div>
+    </div>
+    <div class="fld"><label>🔗 URL (선택)</label>
+      <div class="uwrap"><span class="ui">🔗</span><input type="url" id="opUrl" placeholder="https://"></div>
+    </div>
+    <div class="err" id="opErr">❌ 필수 항목을 모두 입력하세요.</div>
+    <div class="modal-actions">
+      <button class="btn btn-p" onclick="submitOp()">올리기 🚀</button>
+      <button class="btn btn-o" onclick="closeOv('opOv')">취소</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="editOpOv">
+  <div class="modal">
+    <h3>✏️ 내 의견 수정</h3>
+    <p class="sub" id="editOpSub"></p>
+    <input type="hidden" id="editOpId">
+    <input type="hidden" id="editOpCol">
+    <div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:9px;padding:9px 13px;margin-bottom:4px;font-size:.83rem;color:#065f46;font-weight:700;" id="editOpWho"></div>
+    <div class="fld"><label>의견 *</label><textarea id="editOpText" style="min-height:100px;"></textarea></div>
+    <hr class="fdiv">
+    <div class="fld"><label>📷 사진 (선택)</label>
+      <div class="pdrop" id="editOpPhotoDrop" onclick="document.getElementById('editOpPhotoFile').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleDropEditOp(event)">
+        <input type="file" id="editOpPhotoFile" accept="image/*" onchange="handleFileEditOp(this.files[0])">
+        📷 클릭하거나 사진을 끌어다 놓으세요
+      </div>
+      <div class="pprev" id="editOpPhotoPrev"><img id="editOpPreviewImg" src="" alt=""><button onclick="clearPhotoEditOp()">✕ 사진 삭제</button></div>
+    </div>
+    <div class="fld"><label>🔗 URL (선택)</label>
+      <div class="uwrap"><span class="ui">🔗</span><input type="url" id="editOpUrl" placeholder="https://"></div>
+    </div>
+    <div class="err" id="editOpErr">❌ 의견 내용을 입력하세요.</div>
+    <div class="modal-actions">
+      <button class="btn btn-p" onclick="saveEditOp()">수정 완료 ✅</button>
+      <button class="btn btn-o" onclick="closeOv('editOpOv')">취소</button>
+    </div>
+  </div>
+</div>
+
+<div id="homeScreen">
+  <div class="hdr">
+    <div><h1>🍀 우리 반 의견 모음판</h1><p>모둠별로 의견을 함께 나눠요</p></div>
+    <div class="hdr-pills">
+      <span class="abadge" id="homeBadge">✏️ 선생님 모드</span>
+      <span class="student-pill" id="homeStuPill"></span>
+      <button class="btn btn-g btn-sm" onclick="openStuLogin()" id="homeStuBtn">🎒 학생 로그인</button>
+      <button class="btn btn-o" style="color:#fff;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.15);" onclick="toggleAdmin()" id="homeAdminBtn">🔐 선생님 로그인</button>
+    </div>
+  </div>
+  <div class="home-body">
+    <h2>📋 대시보드 목록</h2>
+    <div class="dbgrid" id="dbGrid">
+      <div class="addc" onclick="openNewDb()"><span style="font-size:2rem;">➕</span><span>새 대시보드 만들기</span></div>
+    </div>
+    <p id="homeEmpty" style="color:var(--sub);font-size:.85rem;text-align:center;padding:40px 0;display:none;">아직 대시보드가 없습니다.<br>선생님 모드에서 새 대시보드를 만들어 보세요!</p>
+  </div>
+</div>
+
+<div id="boardScreen">
+  <div class="bhdr">
+    <button class="bkbtn" onclick="goHome()">← 목록으로</button>
+    <div class="bhi"><h1 id="bdTitle"></h1><div id="bdMeta" class="bm"></div></div>
+    <button class="edbbtn" onclick="openEditBd()">✏️ 수정</button>
+    <div class="hdr-pills">
+      <span class="abadge" id="boardBadge" style="display:none;">✏️ 선생님 모드</span>
+      <span class="student-pill" id="boardStuPill"></span>
+      <button class="btn btn-g btn-sm" onclick="openStuLogin()" id="boardStuBtn">🎒 학생 로그인</button>
+      <button class="btn btn-o" style="color:#fff;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.15);font-size:.8rem;" onclick="toggleAdmin()" id="boardAdminBtn">🔐 선생님 로그인</button>
+    </div>
+  </div>
+  <div class="tpanel" id="tpanel">
+    <span>👩‍🏫 선생님 모드</span>
+    <button class="btn btn-sm btn-w" onclick="openEditBd()">✏️ 수정</button>
+    <button class="btn btn-sm btn-d" onclick="clearBoard()">🗑️ 전체 초기화</button>
+    <button class="btn btn-sm btn-o" onclick="exportBoard()">📥 내보내기</button>
+  </div>
+  <div class="spanel" id="spanel">
+    <span id="spanelTxt">🎒 학생 모드</span>
+    <button class="btn btn-sm btn-o" onclick="logoutStu()" style="font-size:.72rem;">로그아웃</button>
+  </div>
+  <div class="nsec" id="nsec">
+    <div class="nshdr">
+      <div class="nstitle">📢 교사의 공지사항 <span class="nscnt" id="nsCnt">0</span></div>
+      <button class="anb" onclick="openNotice()">+ 공지 추가</button>
+    </div>
+    <div class="ncrow" id="ncRow"><span style="font-size:.8rem;color:#0284c7;opacity:.6;">공지가 없습니다</span></div>
+  </div>
+  <div id="boardContent"></div>
+</div>
+
+<script>
+const ADMIN_PW = "teacher1234";
+const STU_PW   = "1234";
+const SK = "padlet_v6";
+
+const CDEFS = {
+  group:[
+    {key:"g0",label:"1모둠",badge:"1",cls:"g1"},
+    {key:"g1",label:"2모둠",badge:"2",cls:"g2"},
+    {key:"g2",label:"3모둠",badge:"3",cls:"g3"},
+    {key:"g3",label:"4모둠",badge:"4",cls:"g4"},
+    {key:"g4",label:"5모둠",badge:"5",cls:"g5"},
+    {key:"g5",label:"6모둠",badge:"6",cls:"g6"}
+  ],
+  number:[
+    {key:"n0",label:"1-5번",badge:"①",cls:"g1"},
+    {key:"n1",label:"6-10번",badge:"②",cls:"g2"},
+    {key:"n2",label:"11-15번",badge:"③",cls:"g3"},
+    {key:"n3",label:"16-20번",badge:"④",cls:"g4"},
+    {key:"n4",label:"21-25번",badge:"⑤",cls:"g5"},
+    {key:"n5",label:"26-30번",badge:"⑥",cls:"g6"}
+  ],
+  free:[
+    {key:"free",label:"자유 의견",badge:"💬",cls:"g4"}
+  ]
+};
+const TL={group:"모둠별",number:"번호별",free:"자유"};
+const TBC={group:"tbg",number:"tbn",free:"tbf"};
+const AVCOLS=["#ef4444","#f59e0b","#10b981","#3b82f6","#8b5cf6","#ec4899","#0891b2","#84cc16","#f97316","#6366f1"];
+
+let isAdmin=false, curDb=null, pendingCol=null;
+let nPhotoData=null, opPhotoData=null, editOpPhotoData=null;
+// studentInfo: null | {num, name}
+let studentInfo=null;
+
+function load(){try{return JSON.parse(localStorage.getItem(SK))||[];}catch{return[];}}
+function save(d){localStorage.setItem(SK,JSON.stringify(d));}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function avColor(s){let h=0;for(const c of String(s||""))h=(h*31+c.charCodeAt(0))&0xff;return AVCOLS[h%AVCOLS.length];}
+function now(){return new Date().toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});}
+
+function openOv(id){document.getElementById(id).classList.add("open");}
+function closeOv(id){document.getElementById(id).classList.remove("open");}
+document.querySelectorAll(".overlay").forEach(el=>el.addEventListener("click",e=>{if(e.target===el)el.classList.remove("open");}));
+
+/* ── TEACHER ADMIN ── */
+function toggleAdmin(){isAdmin?logoutAdmin():(clearPwModal(),openOv("pwOv"),setTimeout(()=>document.getElementById("pwIn").focus(),80));}
+function clearPwModal(){document.getElementById("pwIn").value="";document.getElementById("pwErr").style.display="none";}
+function checkPw(){
+  if(document.getElementById("pwIn").value===ADMIN_PW){closeOv("pwOv");loginAdmin();}
+  else{document.getElementById("pwErr").style.display="block";document.getElementById("pwIn").value="";document.getElementById("pwIn").focus();}
+}
+function loginAdmin(){
+  isAdmin=true;document.body.classList.add("admin-mode");
+  document.getElementById("homeBadge").style.display="inline-block";
+  document.getElementById("boardBadge").style.display="inline-block";
+  ["homeAdminBtn","boardAdminBtn"].forEach(id=>document.getElementById(id).textContent="🔓 로그아웃");
+  document.getElementById("tpanel").classList.add("open");
+}
+function logoutAdmin(){
+  isAdmin=false;document.body.classList.remove("admin-mode");
+  document.getElementById("homeBadge").style.display="none";
+  document.getElementById("boardBadge").style.display="none";
+  ["homeAdminBtn","boardAdminBtn"].forEach(id=>document.getElementById(id).textContent="🔐 선생님 로그인");
+  document.getElementById("tpanel").classList.remove("open");
+}
+
+/* ── STUDENT LOGIN ── */
+function openStuLogin(){
+  if(studentInfo){logoutStu();return;}
+  ["stuNum","stuName","stuPw"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("stuErr").style.display="none";
+  openOv("stuOv");
+  setTimeout(()=>document.getElementById("stuNum").focus(),80);
+}
+function checkStu(){
+  const num=document.getElementById("stuNum").value.trim();
+  const name=document.getElementById("stuName").value.trim();
+  const pw=document.getElementById("stuPw").value;
+  const errEl=document.getElementById("stuErr");
+  if(!num||!name||!pw){errEl.textContent="❌ 번호, 이름, 비밀번호를 모두 입력하세요.";errEl.style.display="block";return;}
+  if(pw!==STU_PW){errEl.textContent="❌ 비밀번호가 틀렸습니다. (힌트: 숫자 4자리)";errEl.style.display="block";document.getElementById("stuPw").value="";document.getElementById("stuPw").focus();return;}
+  errEl.style.display="none";
+  studentInfo={num,name};
+  closeOv("stuOv");
+  applyStudentUI();
+  if(curDb)renderBoard();
+}
+function applyStudentUI(){
+  if(!studentInfo){
+    // logged out state
+    ["homeStuPill","boardStuPill"].forEach(id=>{const el=document.getElementById(id);el.style.display="none";el.textContent="";});
+    ["homeStuBtn","boardStuBtn"].forEach(id=>document.getElementById(id).textContent="🎒 학생 로그인");
+    document.getElementById("spanel").classList.remove("open");
+    return;
+  }
+  const label=`🎒 ${studentInfo.num}번 ${studentInfo.name}`;
+  ["homeStuPill","boardStuPill"].forEach(id=>{const el=document.getElementById(id);el.style.display="inline-block";el.textContent=label;});
+  ["homeStuBtn","boardStuBtn"].forEach(id=>document.getElementById(id).textContent="🚪 로그아웃");
+  document.getElementById("spanel").classList.add("open");
+  document.getElementById("spanelTxt").textContent=`🎒 ${studentInfo.num}번 ${studentInfo.name} — 내 의견을 수정할 수 있어요!`;
+}
+function logoutStu(){
+  studentInfo=null;
+  applyStudentUI();
+  if(curDb)renderBoard();
+}
+function isMyCard(op){
+  return studentInfo && op.num===studentInfo.num && op.name===studentInfo.name;
+}
+
+/* ── TYPE SELECT ── */
+function selType(t){
+  document.getElementById("dbType").value=t;
+  document.querySelectorAll(".tcard").forEach(c=>c.classList.toggle("active",c.dataset.type===t));
+}
+
+/* ── HOME ── */
+function renderHome(){
+  const dbs=load(),grid=document.getElementById("dbGrid"),addCard=grid.querySelector(".addc");
+  [...grid.querySelectorAll(".dbc")].forEach(c=>c.remove());
+  document.getElementById("homeEmpty").style.display=(dbs.length===0&&!isAdmin)?"block":"none";
+  dbs.forEach(db=>{
+    const cols=CDEFS[db.type||"group"];
+    const total=cols.reduce((s,c)=>s+(db.groups[c.key]||[]).length,0);
+    const card=document.createElement("div");card.className="dbc";
+    card.innerHTML=`<div class="di">${db.emoji||"📋"}</div>
+      <div class="dt">${esc(db.title)}</div>
+      <div class="dm"><span class="tbadge ${TBC[db.type||"group"]}">${TL[db.type||"group"]}</span><span>의견 ${total}개 · ${db.date||""}</span></div>
+      <div class="dab">
+        <button class="ibt" onclick="event.stopPropagation();openEditDbModal('${db.id}')">✏️</button>
+        <button class="ibt del" onclick="event.stopPropagation();deleteDb('${db.id}')">🗑️</button>
+      </div>`;
+    card.addEventListener("click",()=>openBoard(db.id));
+    grid.insertBefore(card,addCard);
+  });
+}
+function openNewDb(){
+  ["dbTitle","dbEmoji","dbDesc"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("dbErr").style.display="none";
+  document.getElementById("newEnLikes").checked=true;
+  document.getElementById("newEnComments").checked=true;
+  selType("group");
+  openOv("newDbOv");
+  setTimeout(()=>document.getElementById("dbTitle").focus(),80);
+}
+function createDb(){
+  const title=document.getElementById("dbTitle").value.trim();
+  if(!title){document.getElementById("dbErr").style.display="block";return;}
+  document.getElementById("dbErr").style.display="none";
+  const type=document.getElementById("dbType").value||"group";
+  const groups={};CDEFS[type].forEach(c=>groups[c.key]=[]);
+  const dbs=load();
+  dbs.unshift({id:uid(),title,emoji:document.getElementById("dbEmoji").value.trim()||"📋",
+    desc:document.getElementById("dbDesc").value.trim(),type,groups,notices:[],
+    enableLikes:document.getElementById("newEnLikes").checked,
+    enableComments:document.getElementById("newEnComments").checked,
+    date:new Date().toLocaleDateString("ko-KR")});
+  save(dbs);closeOv("newDbOv");renderHome();
+}
+function openEditDbModal(id){
+  const db=load().find(d=>d.id===id);if(!db)return;
+  document.getElementById("editDbId").value=id;
+  document.getElementById("editDbTitle").value=db.title||"";
+  document.getElementById("editDbEmoji").value=db.emoji||"";
+  document.getElementById("editDbDesc").value=db.desc||"";
+  document.getElementById("editEnLikes").checked=db.enableLikes!==false;
+  document.getElementById("editEnComments").checked=db.enableComments!==false;
+  document.getElementById("editDbErr").style.display="none";
+  openOv("editDbOv");setTimeout(()=>document.getElementById("editDbTitle").focus(),80);
+}
+function saveEditDb(){
+  const title=document.getElementById("editDbTitle").value.trim();
+  if(!title){document.getElementById("editDbErr").style.display="block";return;}
+  const id=document.getElementById("editDbId").value;
+  const dbs=load();const i=dbs.findIndex(d=>d.id===id);if(i<0)return;
+  dbs[i].title=title;dbs[i].emoji=document.getElementById("editDbEmoji").value.trim()||"📋";
+  dbs[i].desc=document.getElementById("editDbDesc").value.trim();
+  dbs[i].enableLikes=document.getElementById("editEnLikes").checked;
+  dbs[i].enableComments=document.getElementById("editEnComments").checked;
+  save(dbs);closeOv("editDbOv");renderHome();
+}
+function deleteDb(id){if(!confirm("삭제할까요?"))return;save(load().filter(d=>d.id!==id));renderHome();}
+
+/* ── BOARD ── */
+function openBoard(id){
+  curDb=id;
+  document.getElementById("homeScreen").style.display="none";
+  document.getElementById("boardScreen").style.display="block";
+  if(isAdmin)document.getElementById("tpanel").classList.add("open");
+  if(studentInfo)document.getElementById("spanel").classList.add("open");
+  renderBoard();
+}
+function goHome(){
+  document.getElementById("boardScreen").style.display="none";
+  document.getElementById("homeScreen").style.display="block";
+  curDb=null;renderHome();
+}
+function getDb(){return load().find(d=>d.id===curDb);}
+function updateDb(db){const dbs=load();const i=dbs.findIndex(d=>d.id===curDb);if(i>=0){dbs[i]=db;save(dbs);}}
+
+function openEditBd(){
+  const db=getDb();if(!db)return;
+  document.getElementById("editBdTitle").value=db.title||"";
+  document.getElementById("editBdEmoji").value=db.emoji||"";
+  document.getElementById("editBdDesc").value=db.desc||"";
+  document.getElementById("editBdLikes").checked=db.enableLikes!==false;
+  document.getElementById("editBdComments").checked=db.enableComments!==false;
+  document.getElementById("editBdErr").style.display="none";
+  openOv("editBdOv");setTimeout(()=>document.getElementById("editBdTitle").focus(),80);
+}
+function saveEditBd(){
+  const title=document.getElementById("editBdTitle").value.trim();
+  if(!title){document.getElementById("editBdErr").style.display="block";return;}
+  const db=getDb();if(!db)return;
+  db.title=title;db.emoji=document.getElementById("editBdEmoji").value.trim()||"📋";
+  db.desc=document.getElementById("editBdDesc").value.trim();
+  db.enableLikes=document.getElementById("editBdLikes").checked;
+  db.enableComments=document.getElementById("editBdComments").checked;
+  updateDb(db);closeOv("editBdOv");renderBoard();
+}
+
+function renderBoard(){
+  const db=getDb();if(!db)return;
+  const type=db.type||"group";
+  document.getElementById("bdTitle").textContent=(db.emoji||"📋")+" "+db.title;
+  document.getElementById("bdMeta").textContent="["+TL[type]+"] "+(db.desc?db.desc+" · ":"")+db.date;
+  renderNotices(db);
+  if(type==="free")renderFree(db);
+  else renderColumns(db);
+}
+
+/* ── NOTICE ── */
+function renderNotices(db){
+  const notices=db.notices||[];
+  document.getElementById("nsCnt").textContent=notices.length;
+  const row=document.getElementById("ncRow");row.innerHTML="";
+  if(notices.length===0){row.innerHTML='<span style="font-size:.8rem;color:#0284c7;opacity:.6;">공지가 없습니다</span>';return;}
+  notices.forEach(n=>{
+    const card=document.createElement("div");card.className="ncard";
+    const imgH=n.photo?`<img class="ni" src="${n.photo}" alt="">`:"";
+    const lnkH=n.url?`<a class="nclink" href="${esc(n.url)}" target="_blank" rel="noopener">🔗 ${esc(n.url.length>28?n.url.slice(0,28)+"…":n.url)}</a>`:"";
+    card.innerHTML=`${imgH}<div class="ncbody">
+      <div class="nct"><span class="nctag">📢 선생님</span>${esc(n.teacherName)}</div>
+      <div class="nctxt">${esc(n.text).replace(/\n/g,"<br>")}</div>
+      ${lnkH}<div class="nctime">${n.time||""}</div></div>
+      <button class="ncdel" onclick="deleteNotice('${n.id}')">✕</button>`;
+    row.appendChild(card);
+  });
+}
+function openNotice(){
+  ["nTeacher","nText","nUrl"].forEach(id=>document.getElementById(id).value="");
+  nPhotoData=null;document.getElementById("nPhotoFile").value="";
+  document.getElementById("nPhotoPrev").style.display="none";
+  document.getElementById("nPhotoDrop").classList.remove("drag");
+  document.getElementById("nErr").style.display="none";
+  openOv("noticeOv");setTimeout(()=>document.getElementById("nTeacher").focus(),80);
+}
+function submitNotice(){
+  const teacher=document.getElementById("nTeacher").value.trim();
+  const text=document.getElementById("nText").value.trim();
+  if(!teacher||!text){document.getElementById("nErr").style.display="block";return;}
+  const url=document.getElementById("nUrl").value.trim();
+  if(url&&!url.startsWith("http")){document.getElementById("nErr").textContent="❌ URL은 http://로 시작해야 합니다.";document.getElementById("nErr").style.display="block";return;}
+  document.getElementById("nErr").style.display="none";
+  const db=getDb();if(!db)return;
+  if(!db.notices)db.notices=[];
+  db.notices.push({id:uid(),teacherName:teacher,text,photo:nPhotoData||null,url:url||null,time:now()});
+  updateDb(db);closeOv("noticeOv");renderNotices(db);
+}
+function deleteNotice(id){
+  if(!confirm("공지를 삭제할까요?"))return;
+  const db=getDb();if(!db)return;
+  db.notices=(db.notices||[]).filter(n=>n.id!==id);
+  updateDb(db);renderNotices(db);
+}
+function handleFileN(file){if(!file||!file.type.startsWith("image/"))return;const r=new FileReader();r.onload=e=>{nPhotoData=e.target.result;document.getElementById("nPreviewImg").src=nPhotoData;document.getElementById("nPhotoPrev").style.display="block";};r.readAsDataURL(file);}
+function handleDropN(e){e.preventDefault();document.getElementById("nPhotoDrop").classList.remove("drag");handleFileN(e.dataTransfer.files[0]);}
+function clearPhotoN(){nPhotoData=null;document.getElementById("nPhotoFile").value="";document.getElementById("nPhotoPrev").style.display="none";}
+
+/* ── COLUMNS (group/number) ── */
+function renderColumns(db){
+  const type=db.type||"group";
+  const cols=CDEFS[type];
+  const el=document.getElementById("boardContent");el.innerHTML="";
+  const wrap=document.createElement("div");wrap.className="board-body";
+  const gw=document.createElement("div");gw.className="gwrap";
+  gw.style.gridTemplateColumns=`repeat(${cols.length},1fr)`;
+  gw.style.minWidth=cols.length>=6?"900px":"600px";
+  wrap.appendChild(gw);el.appendChild(wrap);
+  cols.forEach(cd=>{
+    const items=db.groups[cd.key]||[];
+    const col=document.createElement("div");col.className=`gcol ${cd.cls}`;
+    col.innerHTML=`<div class="gch"><div style="display:flex;align-items:center;gap:7px;"><div class="gbdg">${cd.badge}</div><span>${cd.label}</span></div><span style="font-size:.7rem;opacity:.6;">${items.length}</span></div>
+      <div class="gcb" id="col-${cd.key}"></div>
+      <div class="gcf"><button onclick="openOp('${cd.key}','${cd.label}')">+ 의견 추가</button></div>`;
+    gw.appendChild(col);
+    const body=col.querySelector(`#col-${cd.key}`);
+    if(items.length===0){body.innerHTML=`<div class="empcol"><div class="ei">💬</div><p>아직 의견이 없어요</p></div>`;}
+    else items.forEach(op=>body.appendChild(buildCard(op,cd.key,db)));
+  });
+}
+
+/* ── FREE MASONRY ── */
+function renderFree(db){
+  const el=document.getElementById("boardContent");el.innerHTML="";
+  const wrap=document.createElement("div");wrap.className="mbody";
+  const addRow=document.createElement("div");addRow.className="fadd-row";
+  addRow.innerHTML=`<button class="btn btn-sm btn-o" onclick="openOp('free','자유 의견')">+ 의견 추가</button>`;
+  wrap.appendChild(addRow);
+  const grid=document.createElement("div");grid.className="mgrid";
+  wrap.appendChild(grid);el.appendChild(wrap);
+  const items=db.groups["free"]||[];
+  if(items.length===0){grid.innerHTML=`<div style="color:#cbd5e1;text-align:center;padding:40px 0;font-size:.85rem;">아직 의견이 없어요<br>첫 번째로 작성해 보세요!</div>`;return;}
+  const pinned=items.filter(i=>i.isTeacher);
+  const rest=items.filter(i=>!i.isTeacher);
+  [...pinned,...rest].forEach(op=>grid.appendChild(buildCard(op,"free",db)));
+}
+
+/* ── BUILD CARD ── */
+function buildCard(op,colKey,db){
+  const el=db.enableLikes!==false;
+  const ec=db.enableComments!==false;
+  const mine=isMyCard(op);
+  const div=document.createElement("div");
+  div.className=`opc${mine?" my-card":""}`;
+  div.dataset.id=op.id;div.dataset.col=colKey;
+  const imgH=op.photo?`<img class="cimg" src="${op.photo}" alt="">`:"";
+  const urlH=op.url?`<a class="curl" href="${esc(op.url)}" target="_blank" rel="noopener">🔗 ${esc(op.url.length>30?op.url.slice(0,30)+"…":op.url)}</a>`:"";
+  const pinH=op.isTeacher?'<div class="pinbdg">📌 선생님</div>':"";
+  const likeCount=op.likes||0;
+  const commentCount=(op.comments||[]).length;
+  const likedKey=`liked_${op.id}`;
+  const isLiked=localStorage.getItem(likedKey)==="1";
+  const acH=(el||ec)?`<div class="cabar">
+    ${el?`<button class="acbtn${isLiked?" liked":""}" onclick="toggleLike(this,'${op.id}','${colKey}')">❤️ <span class="lk-cnt">${likeCount}</span></button>`:""}
+    ${ec?`<button class="acbtn" onclick="toggleComments(this,'${op.id}')">💬 <span class="cm-cnt">${commentCount}</span></button>`:""}
+  </div>`:"";
+  const commentsH=ec?buildCommentsHTML(op.comments||[],op.id):"";
+  const col=avColor(op.num||op.name||op.id);
+  const init=(op.name||"?").charAt(0).toUpperCase();
+  div.innerHTML=`${pinH}${imgH}
+    <div class="cbody">
+      <div class="ctxt">${esc(op.text).replace(/\n/g,"<br>")}</div>
+      ${urlH}
+    </div>
+    <div class="cftr">
+      <div class="av" style="background:${col}">${init}</div>
+      <div class="ainfo">
+        <div class="aname">${esc(op.name)}${op.num?" ("+esc(op.num)+"번)":""}</div>
+        <div class="ameta">${op.time||""}${mine?' <span style="color:#059669;font-weight:700;">✓ 내 의견</span>':""}</div>
+      </div>
+      <button class="editbtn" onclick="openEditOp('${colKey}','${op.id}')">✏️ 수정</button>
+      <button class="delbtn" onclick="deleteOp('${colKey}','${op.id}')">🗑️</button>
+    </div>
+    ${acH}
+    ${commentsH}`;
+  return div;
+}
+
+/* ── COMMENTS ── */
+function buildCommentsHTML(comments,opId){
+  const items=comments.map(c=>`
+    <div class="ci" data-cid="${c.id}">
+      <div class="ciu">${esc(c.name)}${c.num?" ("+esc(c.num)+"번)":""}</div>
+      <div class="cit">${esc(c.text).replace(/\n/g,"<br>")}</div>
+      <div class="cim">${c.time||""}</div>
+      <button class="cdel" onclick="deleteCmt('${opId}','${c.id}',this)">✕</button>
+    </div>`).join("");
+
+  // Comment form: if student logged in, skip num/name inputs
+  const formFields=studentInfo
+    ? `<div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:7px;padding:6px 10px;font-size:.78rem;color:#059669;font-weight:700;margin-bottom:4px;">🎒 ${studentInfo.num}번 ${studentInfo.name}으로 댓글 작성</div>`
+    : `<div class="crow">
+        <input type="text" placeholder="번호" maxlength="3" id="cn-num-${opId}">
+        <input type="text" placeholder="이름 *" id="cn-name-${opId}">
+       </div>`;
+
+  return `<div class="csec" id="cs-${opId}">
+    <div class="csec-in">
+      ${items||'<div style="font-size:.75rem;color:#94a3b8;padding:6px 0;">첫 댓글을 남겨보세요!</div>'}
+      <div class="cform">
+        ${formFields}
+        <textarea placeholder="댓글을 입력하세요 *" id="cn-text-${opId}"></textarea>
+        <button class="csub" onclick="submitCmt('${opId}')">등록</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function toggleComments(btn,opId){
+  const sec=document.getElementById("cs-"+opId);
+  if(!sec)return;
+  sec.classList.toggle("open");
+  if(sec.classList.contains("open")){
+    const tf=sec.querySelector(`#cn-text-${opId}`);
+    if(tf)tf.focus();
+  }
+}
+function toggleLike(btn,opId,colKey){
+  const likedKey=`liked_${opId}`;
+  const isLiked=localStorage.getItem(likedKey)==="1";
+  const db=getDb();if(!db)return;
+  const items=db.groups[colKey]||[];
+  const op=items.find(o=>o.id===opId);if(!op)return;
+  if(isLiked){op.likes=Math.max(0,(op.likes||1)-1);localStorage.removeItem(likedKey);}
+  else{op.likes=(op.likes||0)+1;localStorage.setItem(likedKey,"1");}
+  updateDb(db);
+  btn.classList.toggle("liked",!isLiked);
+  btn.querySelector(".lk-cnt").textContent=op.likes;
+}
+function submitCmt(opId){
+  const textEl=document.getElementById(`cn-text-${opId}`);
+  const text=(textEl.value||"").trim();
+  if(!text)return;
+
+  let num,name;
+  if(studentInfo){
+    num=studentInfo.num;name=studentInfo.name;
+  } else {
+    const numEl=document.getElementById(`cn-num-${opId}`);
+    const nameEl=document.getElementById(`cn-name-${opId}`);
+    num=(numEl?numEl.value:"").trim();
+    name=(nameEl?nameEl.value:"").trim();
+    if(!name)return;
+  }
+
+  const db=getDb();if(!db)return;
+  const colKey=document.querySelector(`.opc[data-id="${opId}"]`)?.dataset.col;
+  if(!colKey)return;
+  const op=(db.groups[colKey]||[]).find(o=>o.id===opId);if(!op)return;
+  if(!op.comments)op.comments=[];
+  op.comments.push({id:uid(),num,name,text,time:now()});
+  updateDb(db);
+  const sec=document.getElementById("cs-"+opId);
+  if(sec){
+    const inner=sec.querySelector(".csec-in");
+    // rebuild inner without the outer wrapper div
+    const tmpDiv=document.createElement("div");
+    tmpDiv.innerHTML=buildCommentsHTML(op.comments,opId);
+    const newSec=tmpDiv.querySelector(".csec");
+    if(newSec){inner.innerHTML=newSec.querySelector(".csec-in").innerHTML;}
+    sec.classList.add("open");
+    const cmBtn=document.querySelector(`.opc[data-id="${opId}"] .cm-cnt`);
+    if(cmBtn)cmBtn.textContent=op.comments.length;
+  }
+}
+function deleteCmt(opId,cid,btn){
+  if(!confirm("댓글을 삭제할까요?"))return;
+  const db=getDb();if(!db)return;
+  const colKey=document.querySelector(`.opc[data-id="${opId}"]`)?.dataset.col;
+  if(!colKey)return;
+  const op=(db.groups[colKey]||[]).find(o=>o.id===opId);if(!op)return;
+  op.comments=(op.comments||[]).filter(c=>c.id!==cid);
+  updateDb(db);
+  btn.closest(".ci").remove();
+  const cmBtn=document.querySelector(`.opc[data-id="${opId}"] .cm-cnt`);
+  if(cmBtn)cmBtn.textContent=op.comments.length;
+}
+
+/* ── OPINION WRITE MODAL ── */
+function openOp(colKey,colLabel){
+  pendingCol=colKey;opPhotoData=null;
+  document.getElementById("opTitle").textContent=`💬 ${colLabel} 의견 작성`;
+  document.getElementById("opSub").textContent=`${colLabel}에 의견을 작성해 보세요!`;
+  ["opText","opUrl"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("opPhotoFile").value="";
+  document.getElementById("opPhotoPrev").style.display="none";
+  document.getElementById("opPhotoDrop").classList.remove("drag");
+  document.getElementById("opErr").style.display="none";
+
+  // Show/hide ident row depending on student login
+  if(studentInfo){
+    document.getElementById("opIdentRow").style.display="none";
+    document.getElementById("opIdentInfo").style.display="block";
+    document.getElementById("opIdentInfo").textContent=`🎒 ${studentInfo.num}번 ${studentInfo.name}으로 작성합니다`;
+  } else {
+    document.getElementById("opIdentRow").style.display="grid";
+    document.getElementById("opIdentInfo").style.display="none";
+    document.getElementById("opNum").value="";
+    document.getElementById("opName").value="";
+  }
+  openOv("opOv");
+  setTimeout(()=>{
+    const f=studentInfo?document.getElementById("opText"):document.getElementById("opNum");
+    f.focus();
+  },80);
+}
+function handleFileOp(file){if(!file||!file.type.startsWith("image/"))return;const r=new FileReader();r.onload=e=>{opPhotoData=e.target.result;document.getElementById("opPreviewImg").src=opPhotoData;document.getElementById("opPhotoPrev").style.display="block";};r.readAsDataURL(file);}
+function handleDropOp(e){e.preventDefault();document.getElementById("opPhotoDrop").classList.remove("drag");handleFileOp(e.dataTransfer.files[0]);}
+function clearPhotoOp(){opPhotoData=null;document.getElementById("opPhotoFile").value="";document.getElementById("opPhotoPrev").style.display="none";}
+function submitOp(){
+  const text=document.getElementById("opText").value.trim();
+  const url=document.getElementById("opUrl").value.trim();
+  const errEl=document.getElementById("opErr");errEl.textContent="❌ 필수 항목을 모두 입력하세요.";
+
+  let num,name;
+  if(studentInfo){
+    num=studentInfo.num;name=studentInfo.name;
+  } else {
+    num=document.getElementById("opNum").value.trim();
+    name=document.getElementById("opName").value.trim();
+    if(!num||!name){errEl.style.display="block";return;}
+  }
+  if(!text){errEl.style.display="block";return;}
+  if(url&&!url.startsWith("http")){errEl.textContent="❌ URL은 http://로 시작해야 합니다.";errEl.style.display="block";return;}
+  errEl.style.display="none";
+
+  const db=getDb();if(!db)return;
+  if(!db.groups[pendingCol])db.groups[pendingCol]=[];
+  const isTeacher=isAdmin&&(db.type||"group")==="free";
+  db.groups[pendingCol].push({id:uid(),num,name,text,photo:opPhotoData||null,url:url||null,time:now(),likes:0,comments:[],isTeacher});
+  updateDb(db);closeOv("opOv");renderBoard();
+}
+function deleteOp(colKey,id){
+  if(!confirm("이 의견을 삭제할까요?"))return;
+  const db=getDb();if(!db)return;
+  db.groups[colKey]=(db.groups[colKey]||[]).filter(o=>o.id!==id);
+  updateDb(db);renderBoard();
+}
+
+/* ── OPINION EDIT MODAL ── */
+function openEditOp(colKey,opId){
+  if(!studentInfo && !isAdmin)return;
+  const db=getDb();if(!db)return;
+  const op=(db.groups[colKey]||[]).find(o=>o.id===opId);
+  if(!op)return;
+  if(!isAdmin && !isMyCard(op)){alert("본인의 의견만 수정할 수 있어요.");return;}
+
+  editOpPhotoData=op.photo||null;
+  document.getElementById("editOpId").value=opId;
+  document.getElementById("editOpCol").value=colKey;
+  
+  if(isAdmin && !studentInfo){
+    document.getElementById("editOpWho").textContent=`👩‍🏫 선생님 권한으로 수정: ${op.num ? op.num + '번 ' : ''}${op.name}`;
+  } else {
+    document.getElementById("editOpWho").textContent=`🎒 ${studentInfo.num}번 ${studentInfo.name}`;
+  }
+  document.getElementById("editOpText").value=op.text||"";
+  document.getElementById("editOpUrl").value=op.url||"";
+  document.getElementById("editOpErr").style.display="none";
+  document.getElementById("editOpPhotoFile").value="";
+  if(editOpPhotoData){
+    document.getElementById("editOpPreviewImg").src=editOpPhotoData;
+    document.getElementById("editOpPhotoPrev").style.display="block";
+  } else {
+    document.getElementById("editOpPhotoPrev").style.display="none";
+  }
+  openOv("editOpOv");
+  setTimeout(()=>document.getElementById("editOpText").focus(),80);
+}
+function handleFileEditOp(file){if(!file||!file.type.startsWith("image/"))return;const r=new FileReader();r.onload=e=>{editOpPhotoData=e.target.result;document.getElementById("editOpPreviewImg").src=editOpPhotoData;document.getElementById("editOpPhotoPrev").style.display="block";};r.readAsDataURL(file);}
+function handleDropEditOp(e){e.preventDefault();document.getElementById("editOpPhotoDrop").classList.remove("drag");handleFileEditOp(e.dataTransfer.files[0]);}
+function clearPhotoEditOp(){editOpPhotoData=null;document.getElementById("editOpPhotoFile").value="";document.getElementById("editOpPhotoPrev").style.display="none";}
+function saveEditOp(){
+  const text=document.getElementById("editOpText").value.trim();
+  const url=document.getElementById("editOpUrl").value.trim();
+  const errEl=document.getElementById("editOpErr");
+  if(!text){errEl.style.display="block";return;}
+  if(url&&!url.startsWith("http")){errEl.textContent="❌ URL은 http://로 시작해야 합니다.";errEl.style.display="block";return;}
+  errEl.style.display="none";
+
+  const opId=document.getElementById("editOpId").value;
+  const colKey=document.getElementById("editOpCol").value;
+  const db=getDb();if(!db)return;
+  const op=(db.groups[colKey]||[]).find(o=>o.id===opId);
+  if(!op){closeOv("editOpOv");return;}
+  op.text=text;
+  op.url=url||null;
+  op.photo=editOpPhotoData||null;
+  op.edited=now();
+  updateDb(db);
+  closeOv("editOpOv");
+  renderBoard();
+}
+
+function clearBoard(){
+  if(!confirm("모든 의견과 공지를 초기화할까요?"))return;
+  const db=getDb();if(!db)return;
+  const cols=CDEFS[db.type||"group"];
+  cols.forEach(c=>db.groups[c.key]=[]);
+  db.notices=[];
+  updateDb(db);renderBoard();
+}
+function exportBoard(){
+  const db=getDb();if(!db)return;
+  const cols=CDEFS[db.type||"group"];
+  let txt=`=== ${db.title} [${TL[db.type||"group"]}] (${db.date}) ===\n\n`;
+  if((db.notices||[]).length){txt+="[공지사항]\n";db.notices.forEach(n=>{txt+=`  ${n.teacherName}: ${n.text}${n.url?" [링크:"+n.url+"]":""}${n.photo?" [사진]":""} (${n.time})\n`;});txt+="\n";}
+  cols.forEach(c=>{
+    txt+=`[${c.label}]\n`;
+    const items=db.groups[c.key]||[];
+    if(!items.length)txt+="  (없음)\n";
+    else items.forEach(o=>{txt+=`  ${o.num}번 ${o.name}: ${o.text}${o.edited?" [수정됨]":""}${o.url?" [링크:"+o.url+"]":""}${o.photo?" [사진]":""} (❤️${o.likes||0} 💬${(o.comments||[]).length}) (${o.time})\n`;
+      if((o.comments||[]).length){o.comments.forEach(c2=>txt+=`    └ ${c2.num||""}번 ${c2.name}: ${c2.text}\n`);}});
+    txt+="\n";
+  });
+  const a=document.createElement("a");a.href="data:text/plain;charset=utf-8,"+encodeURIComponent(txt);a.download=`${db.title}.txt`;a.click();
+}
+
+if(!localStorage.getItem(SK))save([]);
+renderHome();
+</script>
+</body>
+</html>
